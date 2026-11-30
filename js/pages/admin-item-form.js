@@ -1,9 +1,10 @@
 // Admin item form: add a new item or edit one (UC-A2, UC-A3)
+// and reorder its photos by dragging or with Move buttons (UC-A8)
 // item-form.html          -> add
 // item-form.html?id=12    -> edit item 12
 import { requireAdmin } from '../auth-guard.js';
 import {
-  getCategories, getProduct, createProduct, updateProduct, deleteProduct, addPhoto, removePhoto,
+  getCategories, getProduct, createProduct, updateProduct, deleteProduct, addPhoto, removePhoto, reorderPhotos,
 } from '../api.js';
 import { el, sortedPhotos, showMessage, clearMessage, idFromUrl } from '../render.js';
 import { validateItem, validatePhotos } from '../validate.js';
@@ -23,6 +24,8 @@ const editId = idFromUrl('id');
 let product = null;     // the item being edited (null when adding)
 let newFiles = [];      // photos chosen but not uploaded yet
 const toRemove = new Set(); // ids of existing photos ticked "Remove"
+let order = [];         // existing photo ids in the order shown (first = main photo)
+let originalOrder = '';
 
 // ---------------------------------------------------------------------
 // Photos
@@ -33,26 +36,80 @@ function keptPhotos() {
 
 function markMainPhoto() {
   const items = [...existingList.children, ...newList.children].filter((n) => !n.classList.contains('removed'));
-  items.forEach((n, i) => n.classList.toggle('main', i === 0));
+  items.forEach((n, i) => {
+    n.classList.toggle('main', i === 0);
+    const tag = n.querySelector('.photo-tag');
+    if (tag) tag.textContent = i === 0 ? 'Main photo' : tag.dataset.label;
+  });
 }
 
-function renderExisting() {
+function renderExisting(focusId = null, focusDir = null) {
   if (!product) return;
-  existingList.replaceChildren(...sortedPhotos(product).map((p, i) => {
-    const box = el('input', { attrs: { type: 'checkbox' } });
+  const byId = Object.fromEntries(sortedPhotos(product).map((p) => [p.id, p]));
+  existingList.replaceChildren(...order.map((id, i) => {
+    const p = byId[id];
+    const removed = toRemove.has(id);
+    const box = el('input', { attrs: { type: 'checkbox', checked: removed } });
     box.addEventListener('change', () => {
-      if (box.checked) toRemove.add(p.id); else toRemove.delete(p.id);
-      item.classList.toggle('removed', box.checked);
-      item.querySelector('img').style.opacity = box.checked ? '0.35' : '1';
-      markMainPhoto();
+      if (box.checked) toRemove.add(id); else toRemove.delete(id);
+      renderExisting();
     });
-    const item = el('div', { className: 'photo-item' }, [
-      el('img', { attrs: { src: p.photo_url, alt: `Photo ${i + 1}` } }),
+
+    const left = el('button', { text: '← Move', attrs: { type: 'button', disabled: i === 0, 'aria-label': `Move photo ${i + 1} left` } });
+    const right = el('button', { text: 'Move →', attrs: { type: 'button', disabled: i === order.length - 1, 'aria-label': `Move photo ${i + 1} right` } });
+    left.addEventListener('click', () => move(id, -1));
+    right.addEventListener('click', () => move(id, 1));
+
+    const item = el('div', { className: `photo-item${removed ? ' removed' : ''}`, attrs: { draggable: 'true', 'data-id': id } }, [
+      el('span', { className: 'photo-tag', text: `Photo ${i + 1}`, attrs: { 'data-label': `Photo ${i + 1}` } }),
+      el('img', { attrs: { src: p.photo_url, alt: `Photo ${i + 1}`, draggable: 'false' } }),
+      el('div', { className: 'moves' }, [left, right]),
       el('label', {}, [box, el('span', { text: 'Remove' })]),
     ]);
+
+    // Drag and drop (mouse); the Move buttons do the same for keyboard users
+    item.addEventListener('dragstart', (e) => {
+      e.dataTransfer.setData('text/plain', String(id));
+      e.dataTransfer.effectAllowed = 'move';
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', () => item.classList.remove('dragging'));
+    item.addEventListener('dragover', (e) => { e.preventDefault(); item.classList.add('drop-here'); });
+    item.addEventListener('dragleave', () => item.classList.remove('drop-here'));
+    item.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const dragged = Number(e.dataTransfer.getData('text/plain'));
+      if (!dragged || dragged === id) { item.classList.remove('drop-here'); return; }
+      order = order.filter((x) => x !== dragged);
+      order.splice(order.indexOf(id), 0, dragged);
+      renderExisting();
+    });
     return item;
   }));
   markMainPhoto();
+  showOrderHint();
+  document.querySelector('#order-tip').hidden = order.length < 2;
+  if (focusId) {
+    const target = existingList.querySelector(`[data-id="${focusId}"] .moves button:${focusDir < 0 ? 'first-child' : 'last-child'}`);
+    (target && !target.disabled ? target : existingList.querySelector(`[data-id="${focusId}"] .moves button:not([disabled])`))?.focus();
+  }
+}
+
+function move(id, delta) {
+  const i = order.indexOf(id);
+  const j = i + delta;
+  if (j < 0 || j >= order.length) return;
+  [order[i], order[j]] = [order[j], order[i]];
+  renderExisting(id, delta);
+}
+
+function orderChanged() {
+  return order.join(',') !== originalOrder;
+}
+
+function showOrderHint() {
+  const hint = document.querySelector('#order-hint');
+  if (hint) hint.hidden = !orderChanged();
 }
 
 function renderNew() {
@@ -170,6 +227,14 @@ form.addEventListener('submit', async (event) => {
   for (const photo of product ? sortedPhotos(product).filter((p) => toRemove.has(p.id)) : []) {
     try { await removePhoto(photo); } catch (error) { console.error(error); }
   }
+  if (product && orderChanged()) {
+    try {
+      await reorderPhotos(product.id, order.filter((id) => !toRemove.has(id)));
+    } catch (error) {
+      console.error(error);
+      failed.push('new photo order');
+    }
+  }
   let nextOrder = Math.max(0, ...keptPhotos().map((p) => p.sort_order)) + 1;
   for (const file of newFiles) {
     try {
@@ -237,6 +302,8 @@ try {
       }
       form.elements.category_id.value = String(product.category_id);
       form.elements.price.value = String(product.price);
+      order = sortedPhotos(product).map((p) => p.id);
+      originalOrder = order.join(',');
       renderExisting();
       showDeleteButton();
 

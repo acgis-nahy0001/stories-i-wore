@@ -1,6 +1,8 @@
 // Shop page: browse by category, search and filter (UC-C1, UC-C2)
+// and filter by price range (UC-C7)
 // All pieces load once; filtering happens in the browser, which is
 // instant for a small closet.
+import '../cart.js';
 import { getCategories, getProducts } from '../api.js';
 import { el, productCard, showMessage, idFromUrl } from '../render.js';
 
@@ -10,6 +12,9 @@ const categorySelect = document.querySelector('#category');
 const sizeSelect = document.querySelector('#size');
 const conditionSelect = document.querySelector('#condition');
 const sortSelect = document.querySelector('#sort');
+const minPrice = document.querySelector('#min-price');
+const maxPrice = document.querySelector('#max-price');
+const priceError = document.querySelector('#price-error');
 const grid = document.querySelector('#grid');
 const count = document.querySelector('#count');
 const title = document.querySelector('#shop-title');
@@ -22,15 +27,29 @@ function addOptions(select, items) {
   select.append(...items.map(({ value, label }) => el('option', { text: label, attrs: { value } })));
 }
 
+// Price range: returns { min, max } (null = no limit), or null if Min > Max
+function priceRange() {
+  const read = (input) => (input.value === '' || !Number.isFinite(Number(input.value)) ? null : Math.max(0, Number(input.value)));
+  const min = read(minPrice);
+  const max = read(maxPrice);
+  if (min !== null && max !== null && min > max) return null;
+  return { min, max };
+}
+
 function render() {
   const words = search.value.trim().toLowerCase();
+  const range = priceRange();
+  priceError.textContent = range ? '' : 'Minimum must be lower than maximum.';
+  const { min, max } = range || { min: null, max: null }; // a wrong range is ignored
   const categoryId = categorySelect.value ? Number(categorySelect.value) : null;
 
   let shown = products.filter((p) =>
     (!words || `${p.title} ${p.description || ''} ${p.origin || ''}`.toLowerCase().includes(words)) &&
     (!categoryId || p.category_id === categoryId) &&
     (!sizeSelect.value || p.size === sizeSelect.value) &&
-    (!conditionSelect.value || p.condition === conditionSelect.value)
+    (!conditionSelect.value || p.condition === conditionSelect.value) &&
+    (min === null || Number(p.price) >= min) &&
+    (max === null || Number(p.price) <= max)
   );
 
   if (sortSelect.value === 'low') shown = [...shown].sort((a, b) => a.price - b.price);
