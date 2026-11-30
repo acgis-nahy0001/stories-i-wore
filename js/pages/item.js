@@ -1,5 +1,7 @@
 // Item page: photos and every detail customers used to message about (UC-C3)
+// and Add to cart (UC-C4)
 import { getProduct } from '../api.js';
+import { addToCart, inCart, MAX_ITEMS } from '../cart.js';
 import { el, photo, sortedPhotos, formatPrice, showMessage, idFromUrl } from '../render.js';
 
 const box = document.querySelector('#item');
@@ -41,14 +43,34 @@ function buyArea(product) {
       el('small', { text: 'Someone has claimed this piece. It may come back if their order is cancelled.' }),
     ]);
   }
+  const area = el('div', { className: 'item-buy' });
+  const note = el('small', { text: "One of a kind: once it's gone, it's gone." });
+
+  const showInCart = () => {
+    area.replaceChildren(
+      el('a', { className: 'btn btn-secondary', text: 'In your cart → View cart', attrs: { href: 'cart.html' } }),
+      el('a', { className: 'link-button center', text: 'Keep shopping', attrs: { href: 'shop.html' } }),
+    );
+  };
+
+  if (inCart(product.id)) {
+    showInCart();
+    return area;
+  }
+
   const button = el('button', { className: 'btn', text: 'Add to cart', attrs: { type: 'button' } });
-  button.addEventListener('click', () =>
-    showMessage(messages, 'Cart and checkout are coming in the next iteration (W10 to W12).', 'info')
-  );
-  return el('div', { className: 'item-buy' }, [
-    button,
-    el('small', { text: "One of a kind: once it's gone, it's gone." }),
-  ]);
+  button.addEventListener('click', () => {
+    const result = addToCart(product.id);
+    if (result === 'full') {
+      showMessage(messages, `Your cart can hold ${MAX_ITEMS} pieces. Check out first, then keep shopping.`, 'error');
+      return;
+    }
+    showMessage(messages, result === 'already' ? 'Already in your cart.' : 'Added to your cart.', 'ok');
+    showInCart();
+    area.querySelector('a').focus();
+  });
+  area.append(button, note);
+  return area;
 }
 
 function render(product) {

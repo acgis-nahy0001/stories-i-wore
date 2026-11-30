@@ -3,6 +3,12 @@
    Colours and fonts come from the mockup style guide.
    ===================================================================== */
 
+/* Fonts are stored with the site (fonts/), so they work offline too.
+   Bodoni Moda and Manrope: SIL Open Font License (see fonts/OFL-*.txt). */
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa.woff') format('woff'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-Italic.woff') format('woff'); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('../fonts/Manrope.woff') format('woff'); font-weight: 200 800; font-style: normal; font-display: swap; }
+
 :root {
   --plum: #9E4F64;        /* dusty rose: buttons, links */
   --plum-dark: #7F3D50;   /* button hover */
@@ -35,6 +41,7 @@ body {
 }
 
 img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
 
 a { color: var(--plum); }
 a:hover { color: var(--ink); }
@@ -127,3 +134,22 @@ h1, h2, h3 {
 }
 
 .loading { color: var(--muted); }
+
+/* ---------- Demo mode bar (offline Showcase demo) ---------- */
+.mode-badge {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px;
+  background: var(--ink); color: #fff; padding: 6px 12px; font-size: 12px; font-weight: 700;
+}
+.mode-badge button, .mode-badge a {
+  font: inherit; font-size: 12px; color: var(--ink); background: #fff;
+  border: 0; border-radius: 999px; padding: 3px 10px; cursor: pointer; text-decoration: none;
+}
+.mode-badge a { background: var(--marigold); }
+.admin-layout { min-height: calc(100vh - 32px); }
+@media print { .mode-badge { display: none; } }
+
+/* Bodoni Moda is a variable font: at large sizes its hairlines get so thin
+   they break up on ordinary screens. Fixing the optical size keeps them solid. */
+h1, h2, h3, .logo, .price, .number, .big, .route-title, .category-tile span, .pipeline strong, .order-no {
+  font-variation-settings: 'opsz' 28;
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://deefrmnsrxphmacwritd.supabase.co; connect-src 'self' https://deefrmnsrxphmacwritd.supabase.co wss://deefrmnsrxphmacwritd.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lookbook · Stories I Wore</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/store.css">
+  <script type="module" src="js/pages/lookbook.js"></script>
+</head>
+<body>
+  <div class="announce">Every piece is one of a kind · Pickup or delivery · Pay when we confirm</div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">Stories I Wore<span>.</span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="shop.html">Shop</a>
+        <a href="lookbook.html" aria-current="page">Lookbook</a>
+        <a href="story.html">Our Story</a>
+      </nav>
+      <a class="cart-link" href="cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head lookbook-head">
+      <span class="eyebrow">Lookbook</span>
+      <h1>The closet, styled</h1>
+      <p class="sub">Every photo here is a piece you can buy. Tap a look to shop it.</p>
+      <div class="chips" id="origins" role="group" aria-label="Filter by country"></div>
+    </div>
+    <div class="messages" id="messages"></div>
+    <div class="lookbook" id="lookbook"><p class="loading">Loading the lookbook…</p></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="logo">Stories I Wore<span>.</span></span>
+      <nav aria-label="Footer">
+        <a href="shop.html">Shop</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="story.html">Our Story</a>
+        <a href="build.html">Behind the build</a>
+        <a href="https://www.instagram.com/">Instagram</a>
+        <a href="https://www.facebook.com/">Facebook</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

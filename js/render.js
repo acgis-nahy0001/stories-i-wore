@@ -78,3 +78,31 @@ export function idFromUrl(name = 'id') {
   const raw = new URLSearchParams(window.location.search).get(name);
   return raw && /^\d+$/.test(raw) ? Number(raw) : null;
 }
+
+// ---------------------------------------------------------------------
+// Orders (Iteration II)
+// ---------------------------------------------------------------------
+export const ORDER_STATUS_LABEL = { new: 'New', confirmed: 'Confirmed', completed: 'Completed', cancelled: 'Cancelled' };
+
+export function orderChip(status) {
+  return el('span', { className: `chip chip-order-${status}`, text: ORDER_STATUS_LABEL[status] || status });
+}
+
+// "3f9a2c1b-6d4e-..." -> "#3F9A2C1B" (same short number the customer sees)
+export function shortOrderNumber(id) {
+  return `#${String(id).slice(0, 8).toUpperCase()}`;
+}
+
+export function orderTotal(order) {
+  return (order.order_items || []).reduce((sum, line) => sum + Number(line.price), 0);
+}
+
+// "Today, 7:42 p.m." / "Yesterday, 2:15 p.m." / "Nov 20, 2026"
+export function formatWhen(iso) {
+  const date = new Date(iso);
+  const time = date.toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' });
+  const days = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(iso).setHours(0, 0, 0, 0)) / 86400000);
+  if (days === 0) return `Today, ${time}`;
+  if (days === 1) return `Yesterday, ${time}`;
+  return date.toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' });
+}

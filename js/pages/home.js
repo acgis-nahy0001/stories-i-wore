@@ -1,4 +1,5 @@
 // Home page: categories, newest pieces, and the hero photo (UC-C1)
+import '../cart.js';
 import { getCategories, getProducts } from '../api.js';
 import { el, productCard, photo, mainPhotoUrl, showMessage } from '../render.js';
 
