@@ -4,7 +4,12 @@
 // photo library. Prices, sizes and descriptions of the new items are
 // placeholders: edit them here (and add the real ones in the live admin).
 // "Reset demo data" in the admin puts this version back.
+//
+// After changing this file, add 1 to SEED_VERSION: browsers that saved an
+// older copy of the demo data then load the new one automatically.
 // =====================================================================
+
+export const SEED_VERSION = 3;
 
 const HOUR = 3600 * 1000;
 const DAY = 24 * HOUR;
@@ -407,7 +412,7 @@ export function buildSeed(now = Date.now()) {
   }));
 
   return {
-    version: 2,
+    version: SEED_VERSION,
     categories, products, product_photos, orders, order_items,
     next: { category: categories.length + 1, product: products.length + 1, photo: photoId, orderItem: order_items.length + 1 },
   };
