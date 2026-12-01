@@ -21,7 +21,7 @@ const ITEMS = [
     "status": "available",
     "measurements": "Bust 29.5 in · Waist 23.5 in",
     "description": "Fully crocheted with beaded strings. Custom made for me by a local boutique, Pretty Dunia Boutique.",
-    "daysAgo": 20,
+    "daysAgo": 40,
     "photos": [
       "demo-photos/01-crochet-two-piece-set/crochet-two-piece-set-1.jpg",
       "demo-photos/01-crochet-two-piece-set/crochet-two-piece-set-2.jpg"
