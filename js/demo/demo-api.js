@@ -8,7 +8,7 @@
 // unavailable pieces can't be ordered, order status only moves forward,
 // and a category that still has items can't be deleted.
 // =====================================================================
-import { buildSeed } from './seed.js';
+import { buildSeed, SEED_VERSION } from './seed.js';
 import { DEMO_ADMIN } from '../config.js';
 
 export const MODE = 'demo';
@@ -22,7 +22,7 @@ const SITE_ROOT = new URL('../../', import.meta.url).href;
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(DB_KEY));
-    if (saved && saved.version === 2) return saved; // older versions are replaced
+    if (saved && saved.version === SEED_VERSION) return saved; // older versions are replaced
   } catch { /* broken data: start again below */ }
   const fresh = buildSeed();
   save(fresh);
