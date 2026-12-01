@@ -56,6 +56,11 @@ In Supabase **SQL Editor → New query**, paste everything from
 email: that's the one account allowed to manage the shop.
 (The site works without this script, but this is the secure version.)
 
+### 4c. Add the new inventory to the live store (once)
+After `dev` is merged into `main` (so the photos are online), paste
+`sql/new-inventory.sql` into the Supabase SQL Editor and click **Run**.
+It adds the 11 new pieces with their photos. Running it twice is safe.
+
 ### 5. Run it on your computer
 The pages use JavaScript modules, so they must be opened through a small
 local web server, not by double-clicking the file.
