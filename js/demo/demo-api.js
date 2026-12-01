@@ -22,7 +22,7 @@ const SITE_ROOT = new URL('../../', import.meta.url).href;
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(DB_KEY));
-    if (saved && saved.version === 1) return saved;
+    if (saved && saved.version === 2) return saved; // older versions are replaced
   } catch { /* broken data: start again below */ }
   const fresh = buildSeed();
   save(fresh);
