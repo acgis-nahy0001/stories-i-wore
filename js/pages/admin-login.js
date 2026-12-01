@@ -1,7 +1,7 @@
 // Admin login (UC-A1). There is no sign-up link: the one admin account is
 // created in the Supabase dashboard, and public sign-ups are turned off.
-import { supabase } from '../supabase-client.js';
-import { signIn } from '../api.js';
+import { signIn, getSession, MODE } from '../api.js';
+import { DEMO_ADMIN } from '../config.js';
 import { showMessage } from '../render.js';
 
 const form = document.querySelector('#login-form');
@@ -11,8 +11,13 @@ const submit = document.querySelector('#submit');
 const messages = document.querySelector('#messages');
 
 // Already signed in? Go straight to the dashboard.
-const { data } = await supabase.auth.getSession();
-if (data.session) window.location.replace('index.html');
+if (await getSession()) window.location.replace('index.html');
+
+// Demo mode: show the sample sign-in so anyone at the booth can try it
+if (MODE === 'demo') {
+  showMessage(messages, `Demo mode: sign in with ${DEMO_ADMIN.email} / ${DEMO_ADMIN.password}`, 'info');
+  email.value = DEMO_ADMIN.email;
+}
 
 if (new URLSearchParams(window.location.search).get('loggedOut')) {
   showMessage(messages, "You've been logged out.", 'ok');

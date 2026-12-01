@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://deefrmnsrxphmacwritd.supabase.co https://acgis-nahy0001.github.io; connect-src 'self' https://deefrmnsrxphmacwritd.supabase.co wss://deefrmnsrxphmacwritd.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Behind the build · Stories I Wore</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/store.css">
+  <script type="module" src="js/pages/build.js"></script>
+</head>
+<body>
+  <div class="announce">Every piece is one of a kind · Pickup or delivery · Pay when we confirm</div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">Stories I Wore<span>.</span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="shop.html">Shop</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="story.html">Our Story</a>
+      </nav>
+      <a class="cart-link" href="cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="build-hero">
+        <span class="eyebrow">Behind the build</span>
+        <h1>One closet. Four roles. <em>One developer.</em></h1>
+        <!-- EDIT ME: rewrite in your own words if you like -->
+        <p>Stories I Wore is a real secondhand clothing shop and a full-stack e-commerce web app, designed and built by <strong>Sadaf Nahyaan</strong> at Algonquin College. It brings together everything I love: clothes, styling and photoshoots, selling, and building software.</p>
+        <div class="hero-actions">
+          <a class="btn" href="shop.html">Shop the closet</a>
+          <a class="btn btn-secondary" href="https://github.com/acgis-nahy0001/stories-i-wore" rel="noopener">See the code on GitHub</a>
+          <!-- EDIT ME: put your LinkedIn profile address in href to show this button -->
+          <a class="btn btn-secondary" id="linkedin" href="#" rel="noopener" hidden>Connect on LinkedIn</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="roles-heading">
+        <h2 id="roles-heading">The four roles behind every piece</h2>
+        <div class="roles">
+          <article class="role"><span class="role-n">01</span><h3>Curator</h3><p>Ten years of pieces from Bangladesh, Nepal, Thailand and Canada, each one picked, kept and cared for.</p></article>
+          <article class="role"><span class="role-n">02</span><h3>Stylist &amp; photoshoots</h3><p>Every listing starts with a shoot: styling the look, directing the photos and choosing the shot that sells.</p></article>
+          <article class="role"><span class="role-n">03</span><h3>Seller</h3><p>Years of selling on Instagram and Facebook Marketplace taught me what buyers ask before they buy. Every page now answers it.</p></article>
+          <article class="role"><span class="role-n">04</span><h3>Developer</h3><p>I designed the database, wrote the code and secured it, from the first wireframe to the live site.</p></article>
+        </div>
+      </section>
+    </div>
+
+    <section class="band" aria-labelledby="flow-heading">
+      <div class="container section">
+        <h2 id="flow-heading">From closet to customer</h2>
+        <ol class="pipeline">
+          <li><strong>Style</strong><span>Pick the piece and build the look</span></li>
+          <li><strong>Shoot</strong><span>Photos that show fit, fabric and mood</span></li>
+          <li><strong>List</strong><span>Admin form: photos, size, measurements, condition, origin</span></li>
+          <li><strong>Sell</strong><span>Shoppers browse, filter, add to cart and check out with no account</span></li>
+          <li><strong>Hand off</strong><span>I confirm the order; the piece shows Reserved, then Sold</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" aria-labelledby="stats-heading">
+        <h2 id="stats-heading">The closet right now</h2>
+        <div class="stat-row" id="stats">
+          <div><span class="big" data-stat="pieces">–</span><span>pieces on the shop</span></div>
+          <div><span class="big" data-stat="countries">–</span><span>countries of origin</span></div>
+          <div><span class="big" data-stat="categories">–</span><span>categories</span></div>
+          <div><span class="big">1</span><span>of each. Never restocked.</span></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="stack-heading">
+        <h2 id="stack-heading">Under the hood</h2>
+        <div class="stack">
+          <div class="stack-box"><strong>Front end</strong><span>HTML, CSS and vanilla JavaScript (ES modules). No framework: every line written and understood.</span></div>
+          <div class="stack-box"><strong>Hosting</strong><span>GitHub Pages over HTTPS</span></div>
+          <div class="stack-box"><strong>Back end</strong><span>Supabase: PostgreSQL, Auth and Storage. 5 related tables, a database trigger and functions.</span></div>
+        </div>
+        <div class="two-lists">
+          <div>
+            <h3>Security built in</h3>
+            <ul class="ticks">
+              <li>Row Level Security on every table: visitors can place orders but never read them</li>
+              <li>Prices come from the database, never the browser (trigger)</li>
+              <li>A piece can only be ordered while it is available</li>
+              <li>Admin rights tied to one account id, not just "signed in"</li>
+              <li>XSS-safe rendering (no innerHTML) and a Content Security Policy</li>
+              <li>Honeypot field to stop bot orders; no secret keys in the code</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Built for real use</h3>
+            <ul class="ticks">
+              <li>One-of-a-kind stock: the cart re-checks each piece, so two people can't buy the same thing</li>
+              <li>Order status drives item status: Confirmed → Reserved, Completed → Sold</li>
+              <li>Offline demo mode: the whole site runs without internet</li>
+              <li>Mobile-first, keyboard-friendly, 4.5:1 text contrast</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="logo">Stories I Wore<span>.</span></span>
+      <nav aria-label="Footer">
+        <a href="shop.html">Shop</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="story.html">Our Story</a>
+        <a href="build.html">Behind the build</a>
+        <a href="https://www.instagram.com/">Instagram</a>
+        <a href="https://www.facebook.com/">Facebook</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

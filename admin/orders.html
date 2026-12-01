@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://deefrmnsrxphmacwritd.supabase.co https://acgis-nahy0001.github.io; connect-src 'self' https://deefrmnsrxphmacwritd.supabase.co wss://deefrmnsrxphmacwritd.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Orders · Stories I Wore Admin</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script type="module" src="../js/pages/admin-orders.js"></script>
+</head>
+<body class="admin is-checking">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <span class="logo">Stories I Wore<span>.</span></span>
+      <span class="sidebar-label">Admin</span>
+      <nav aria-label="Admin">
+        <a href="index.html">Dashboard</a>
+        <a href="items.html">Items</a>
+        <a href="orders.html" data-orders-link aria-current="page">Orders</a>
+        <a href="categories.html">Categories</a>
+        <a href="../index.html" target="_blank" rel="noopener">View the shop ↗</a>
+      </nav>
+      <button type="button" class="logout" data-logout>Log out</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-head"><h1>Orders</h1><span id="order-total" style="color: var(--muted)"></span></div>
+      <div class="messages" id="messages"></div>
+      <nav class="tabs" id="tabs" aria-label="Order status"></nav>
+      <div class="orders">
+        <section class="card order-list" id="order-list" aria-label="Orders"><p class="loading">Loading orders…</p></section>
+        <section class="card order-detail" id="order-detail" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

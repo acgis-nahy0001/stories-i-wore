@@ -7,7 +7,7 @@
 export const CONDITIONS = ['New with tags', 'Like new', 'Good', 'Fair'];
 export const STATUSES = ['available', 'reserved', 'sold'];
 
-export const MAX_PHOTOS = 6;
+export const MAX_PHOTOS = 10;
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024; // 5 MB
 export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
@@ -51,4 +51,42 @@ export function validatePhotos(newFiles, keptCount) {
     else if (file.size > MAX_PHOTO_BYTES) problems.push(`${file.name} is over 5 MB. Resize it and try again.`);
   }
   return problems;
+}
+
+// ---------------------------------------------------------------------
+// Checkout (UC-C6). Same limits as the check constraints on the orders
+// table, plus delivery_needs_address from sql/iteration2.sql.
+// ---------------------------------------------------------------------
+export const NOTE_MAX = 500;
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+export function validateOrder(values) {
+  const errors = {};
+  if (!values.customer_name) errors.customer_name = 'Enter your full name.';
+  else if (values.customer_name.length > 100) errors.customer_name = 'Keep your name under 100 characters.';
+
+  if (!values.email) errors.email = 'Enter your email.';
+  else if (!EMAIL_RE.test(values.email) || values.email.length > 254) errors.email = 'Enter a valid email, like name@example.com.';
+
+  const digits = values.phone.replace(/\D/g, '');
+  if (!values.phone) errors.phone = 'Enter a phone number we can reach you at.';
+  else if (values.phone.length < 7 || values.phone.length > 30 || digits.length < 7) errors.phone = 'Enter a phone number with at least 7 digits.';
+
+  if (!['pickup', 'delivery'].includes(values.pickup_or_delivery)) errors.pickup_or_delivery = 'Choose pickup or delivery.';
+  if (values.pickup_or_delivery === 'delivery') {
+    if (!values.address) errors.address = 'Enter your delivery address.';
+    else if (values.address.length > 300) errors.address = 'Keep the address under 300 characters.';
+  }
+  if (values.note.length > NOTE_MAX) errors.note = `Keep your note under ${NOTE_MAX} characters.`;
+  return errors;
+}
+
+// ---------------------------------------------------------------------
+// Categories (UC-A7): 1 to 40 characters, not already used
+// ---------------------------------------------------------------------
+export function validateCategory(name, existingNames = []) {
+  if (!name) return 'Enter a category name.';
+  if (name.length > 40) return 'Keep the name under 40 characters.';
+  if (existingNames.some((n) => n.toLowerCase() === name.toLowerCase())) return `"${name}" already exists.`;
+  return null;
 }

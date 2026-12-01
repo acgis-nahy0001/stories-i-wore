@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://deefrmnsrxphmacwritd.supabase.co https://acgis-nahy0001.github.io; connect-src 'self' https://deefrmnsrxphmacwritd.supabase.co wss://deefrmnsrxphmacwritd.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · Stories I Wore</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/store.css">
+  <script type="module" src="js/pages/checkout.js"></script>
+</head>
+<body>
+  <header class="site-header checkout-head">
+    <div class="container">
+      <a class="logo" href="index.html">Stories I Wore<span>.</span></a>
+      <a class="back-link" href="cart.html">← Back to cart</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Checkout</h1>
+      <p class="sub">No account needed. We'll contact you to confirm and arrange payment.</p>
+    </div>
+    <div class="messages" id="messages"></div>
+
+    <div class="cart-layout" id="checkout">
+      <form class="checkout-form" id="checkout-form" novalidate>
+        <h2>1. Your details</h2>
+        <label class="field" data-field="customer_name">Full name
+          <input name="customer_name" autocomplete="name" maxlength="100" required>
+        </label>
+        <div class="two-col">
+          <label class="field" data-field="email">Email
+            <input name="email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label class="field" data-field="phone">Phone
+            <input name="phone" type="tel" autocomplete="tel" maxlength="30" required>
+          </label>
+        </div>
+
+        <fieldset class="choice" data-field="pickup_or_delivery">
+          <legend><h2>2. Pickup or delivery</h2></legend>
+          <label class="choice-card"><input type="radio" name="pickup_or_delivery" value="pickup"> <span><strong>Pickup in Ottawa</strong><small>We'll arrange a time and place</small></span></label>
+          <label class="choice-card"><input type="radio" name="pickup_or_delivery" value="delivery"> <span><strong>Delivery</strong><small>Cost agreed when we confirm</small></span></label>
+        </fieldset>
+
+        <label class="field" data-field="address" id="address-field" hidden>Delivery address
+          <input name="address" autocomplete="street-address" maxlength="300">
+        </label>
+
+        <label class="field" data-field="note">Note <span class="hint">Optional</span>
+          <textarea name="note" maxlength="500" placeholder="Anything we should know?"></textarea>
+          <span class="hint" id="note-count">0 / 500 characters</span>
+        </label>
+
+        <!-- Honeypot: hidden from people; bots that fill every field get caught -->
+        <div class="hp" aria-hidden="true">
+          <label>Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="place-order">
+          <button class="btn" type="submit" id="place-order">Place order</button>
+          <span class="secure">🔒 Sent securely over HTTPS. Only the shop owner can see your details.</span>
+        </div>
+      </form>
+
+      <aside class="summary" id="summary" aria-label="Order summary">
+        <h2>Order summary</h2>
+        <p class="loading">Loading…</p>
+      </aside>
+    </div>
+  </main>
+
+
+</body>
+</html>
