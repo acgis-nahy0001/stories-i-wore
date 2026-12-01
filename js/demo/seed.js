@@ -9,7 +9,7 @@
 // older copy of the demo data then load the new one automatically.
 // =====================================================================
 
-export const SEED_VERSION = 3;
+export const SEED_VERSION = 4;
 
 const HOUR = 3600 * 1000;
 const DAY = 24 * HOUR;
@@ -158,9 +158,8 @@ const ITEMS = [
     "description": "Glossy pointed-toe pumps in deep burgundy vegan patent leather.",
     "daysAgo": 1,
     "photos": [
-      "demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-1.jpg",
-      "demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-2.jpg",
       "demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-3.jpg",
+      "demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-1.jpg",
       "demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-4.jpg",
       "demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-5.jpg",
       "demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-6.jpg",
