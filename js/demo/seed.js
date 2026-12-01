@@ -173,7 +173,7 @@ const ITEMS = [
     "status": "available",
     "measurements": null,
     "description": "Three strands of pearls with a fine gold chain, made to layer.",
-    "daysAgo": 4,
+    "daysAgo": 0,
     "photos": [
       "demo-photos/09-layered-pearl-necklace/layered-pearl-necklace-1.jpg",
       "demo-photos/09-layered-pearl-necklace/layered-pearl-necklace-2.jpg",
