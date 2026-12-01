@@ -61,14 +61,13 @@ begin
             null, 'Glossy pointed-toe pumps in deep burgundy vegan patent leather.')
     returning id into new_id;
     insert into public.product_photos (product_id, photo_url, sort_order) values
-      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-1.jpg', 1),
-      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-2.jpg', 2),
-      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-3.jpg', 3),
-      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-4.jpg', 4),
-      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-5.jpg', 5),
-      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-6.jpg', 6),
-      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-7.jpg', 7),
-      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-8.jpg', 8);
+      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-3.jpg', 1),
+      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-1.jpg', 2),
+      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-4.jpg', 3),
+      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-5.jpg', 4),
+      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-6.jpg', 5),
+      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-7.jpg', 6),
+      (new_id, 'https://acgis-nahy0001.github.io/stories-i-wore/demo-photos/08-burgundy-vegan-patent-leather-heels/burgundy-patent-heels-8.jpg', 7);
   end if;
 
   -- Layered pearl necklace
