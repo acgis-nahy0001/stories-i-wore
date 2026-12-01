@@ -7,7 +7,7 @@
 export const CONDITIONS = ['New with tags', 'Like new', 'Good', 'Fair'];
 export const STATUSES = ['available', 'reserved', 'sold'];
 
-export const MAX_PHOTOS = 6;
+export const MAX_PHOTOS = 10;
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024; // 5 MB
 export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
